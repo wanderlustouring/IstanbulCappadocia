@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Istanbul & Cappadocia — Wanderlust Touring</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordeaux: #4A0F1C;
+    --bordeaux-mid: #6B1A2A;
+    --bordeaux-light: #8B2535;
+    --gold: #C9912A;
+    --gold-light: #E0AA4A;
+    --gold-pale: #F5E6C0;
+    --cream: #FDF8F0;
+    --cream-dark: #F5EDE0;
+    --warm-white: #FFFCF7;
+    --text-dark: #1A0A0F;
+    --text-mid: #4A3040;
+    --text-muted: #7A6070;
+    --green: #0F6E56;
+    --green-bg: #E8F5F0;
+    --red: #8B2020;
+    --red-bg: #FDF0F0;
+    --amber: #8B5A0A;
+    --amber-bg: #FDF5E6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--bordeaux);
+    position: relative;
+    overflow: hidden;
+    padding: 56px 24px 48px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,145,42,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,145,42,.07) 0%, transparent 60%);
+  }
+  .hero-geo {
+    position: absolute;
+    top: 0; right: 0;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(201,145,42,.15);
+    border-radius: 50%;
+    transform: translate(40%, -40%);
+  }
+  .hero-geo::after {
+    content: '';
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(201,145,42,.1);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,145,42,.5), transparent);
+    max-width: 120px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 7vw, 54px);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(253,248,240,.6);
+    letter-spacing: .04em;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .meta-pill {
+    background: rgba(201,145,42,.15);
+    border: 1px solid rgba(201,145,42,.35);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--gold-pale);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .meta-pill .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── FLIGHTS ── */
+  .flights-bar {
+    background: #3a0c16;
+    border-top: 1px solid rgba(201,145,42,.2);
+  }
+  .flights-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+  }
+  .flight-divider {
+    background: rgba(201,145,42,.25);
+    margin: 4px 20px;
+  }
+  .flight-item { padding: 6px 0; }
+  .flight-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .flight-route {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-pale);
+    margin-bottom: 3px;
+  }
+  .flight-times {
+    font-size: 11px;
+    color: rgba(245,230,192,.65);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  /* ── DAY CARD ── */
+  .day-card {
+    background: var(--warm-white);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(74,15,28,.07), 0 1px 3px rgba(74,15,28,.05);
+    border: 1px solid rgba(201,145,42,.15);
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp .5s ease forwards;
+  }
+  .day-card:nth-child(1) { animation-delay: .05s; }
+  .day-card:nth-child(2) { animation-delay: .12s; }
+  .day-card:nth-child(3) { animation-delay: .19s; }
+  .day-card:nth-child(4) { animation-delay: .26s; }
+  .day-card:nth-child(5) { animation-delay: .33s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-header {
+    background: var(--bordeaux);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .day-badge {
+    background: var(--gold);
+    color: #2a0a0e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-radius: 5px;
+    padding: 4px 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .day-header-text {}
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--cream);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .day-date {
+    font-size: 11px;
+    color: rgba(245,230,192,.55);
+    margin-top: 2px;
+    font-weight: 300;
+    letter-spacing: .03em;
+  }
+
+  .day-body { padding: 4px 0 0; }
+
+  .event-row {
+    display: grid;
+    grid-template-columns: 56px 10px 1fr;
+    gap: 0 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(201,145,42,.1);
+    align-items: start;
+    transition: background .15s;
+  }
+  .event-row:last-of-type { border-bottom: none; }
+  .event-row:hover { background: rgba(201,145,42,.04); }
+
+  .event-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    padding-top: 1px;
+    letter-spacing: .02em;
+    text-align: right;
+  }
+  .event-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 5px;
+  }
+  .event-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .event-line {
+    width: 1px;
+    flex: 1;
+    background: rgba(201,145,42,.2);
+    min-height: 8px;
+    margin-top: 3px;
+  }
+  .event-content {}
+  .event-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-dark);
+    font-weight: 400;
+  }
+  .event-text strong { font-weight: 700; }
+  .event-note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.45;
+    font-style: italic;
+  }
+
+  .tag {
+    display: inline-block;
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+  .tag-incl { background: var(--green-bg); color: var(--green); border: 1px solid rgba(15,110,86,.25); }
+  .tag-excl { background: var(--red-bg);   color: var(--red);   border: 1px solid rgba(139,32,32,.2); }
+  .tag-opt  { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(139,90,10,.2); }
+
+  .night-row {
+    background: rgba(74,15,28,.04);
+    border-top: 1px solid rgba(201,145,42,.1);
+    padding: 10px 20px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .night-icon { font-size: 14px; }
+
+  /* ── SUMMARY ── */
+  .summary-section {
+    margin-top: 8px;
+    opacity: 0;
+    animation: fadeUp .5s ease .4s forwards;
+  }
+  .section-header {
+    background: var(--bordeaux);
+    border-radius: 10px 10px 0 0;
+    padding: 13px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--gold-light);
+    font-weight: 400;
+    letter-spacing: .03em;
+  }
+  .summary-grid {
+    background: var(--warm-white);
+    border: 1px solid rgba(201,145,42,.15);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .summ-cell {
+    background: var(--cream);
+    border: 1px solid rgba(201,145,42,.15);
+    border-radius: 8px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .summ-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .summ-label { font-size: 10px; color: var(--text-muted); font-weight: 400; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 2px; }
+  .summ-value { font-size: 13px; font-weight: 700; color: var(--text-dark); line-height: 1.3; }
+  .summ-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── NOTES ── */
+  .notes-box {
+    margin-top: 14px;
+    background: #FFFBF2;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(201,145,42,.2);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    opacity: 0;
+    animation: fadeUp .5s ease .5s forwards;
+  }
+  .note-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 5px 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(201,145,42,.08);
+  }
+  .note-item:last-child { border-bottom: none; }
+  .note-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .note-item b { color: var(--text-dark); }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(201,145,42,.2);
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp .5s ease .6s forwards;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--bordeaux);
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(245,230,192,.45);
+    letter-spacing: .04em;
+  }
+  .footer strong { color: rgba(245,230,192,.7); font-weight: 400; }
+
+  @media (max-width: 540px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    .flights-inner { grid-template-columns: 1fr; }
+    .flight-divider { display: none; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Wanderlust Touring</div>
+    <h1>Istanbul<br>&amp; <em>Cappadocia</em></h1>
+    <div class="hero-sub">Viaggio di gruppo organizzato · 5 giorni / 4 notti</div>
+    <div class="hero-meta">
+      <div class="meta-pill"><span class="dot"></span>30 aprile – 4 maggio 2026</div>
+      <div class="meta-pill"><span class="dot"></span>4 colazioni · 2 pranzi · 1 cena</div>
+      <div class="meta-pill"><span class="dot"></span>Guida in italiano</div>
+      <div class="meta-pill"><span class="dot"></span>Transfer privati inclusi</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLIGHTS -->
+<div class="flights-bar">
+  <div class="flights-inner">
+    <div class="flight-item">
+      <div class="flight-label">✈ Volo di andata</div>
+      <div class="flight-route">Bergamo BGY → Istanbul IST</div>
+      <div class="flight-times">30 aprile · Partenza 12:45 — Arrivo 16:30</div>
+    </div>
+    <div class="flight-divider"></div>
+    <div class="flight-item" style="padding-left: 20px;">
+      <div class="flight-label">✈ Volo di ritorno</div>
+      <div class="flight-route">Cappadocia → Istanbul → Milano MXP</div>
+      <div class="flight-times">4 maggio · 03:40 · scalo IST 1h40 · arrivo 08:40</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- GIORNO 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge">Giorno 1</div>
+      <div class="day-header-text">
+        <div class="day-title">Arrivo a Istanbul</div>
+        <div class="day-date">Mercoledì 30 aprile</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event-row">
+        <div class="event-time">16:30</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Arrivo all'aeroporto di Istanbul — accoglienza con <strong>assistente dedicato</strong></div>
+          <div class="event-note">Trasferimento privato in vettura riservata verso l'hotel</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Check-in <strong>Istanbul River Hotel Old City 3*+</strong> con colazione o struttura similare</div>
+          <div class="event-note">Tempo libero e riposo</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">19:45</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Ritrovo in lobby — <strong>Crociera sul Bosforo con cena a bordo</strong> <span class="tag tag-incl">inclusa</span></div>
+          <div class="event-note">Trasferimento andata e ritorno incluso nel servizio</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">00:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div></div>
+        <div class="event-content">
+          <div class="event-text">Rientro in hotel</div>
+        </div>
+      </div>
+    </div>
+    <div class="night-row"><span class="night-icon">🌙</span> Pernottamento · Istanbul River Hotel Old City 3*+ · colazione inclusa</div>
+  </div>
+
+  <!-- GIORNO 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge">Giorno 2</div>
+      <div class="day-header-text">
+        <div class="day-title">Tour della Città Vecchia di Istanbul</div>
+        <div class="day-date">Giovedì 1 maggio</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event-row">
+        <div class="event-time">08:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Colazione in hotel, poi partenza con <strong>guida in italiano</strong> per il tour della Città Vecchia</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">08:30</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Arrivo in <strong>Piazza Sultanahmet</strong> — Ippodromo di Costantinopoli e principali monumenti</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Moschea Blu (Sultanahmet)</strong> — sei minareti e splendide piastrelle İznik</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Pranzo</strong> <span class="tag tag-incl">incluso</span></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Basilica di Santa Sofia</strong> <span class="tag tag-excl">ingresso escluso</span></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Palazzo Topkapi</strong> <span class="tag tag-excl">ingresso escluso</span></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Cisterna Basilica</strong> <span class="tag tag-excl">ingresso escluso</span></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Tempo libero nei dintorni del <strong>Grand Bazar</strong></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">17:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div></div>
+        <div class="event-content">
+          <div class="event-text">Rientro in hotel</div>
+        </div>
+      </div>
+    </div>
+    <div class="night-row"><span class="night-icon">🌙</span> Pernottamento · Istanbul River Hotel Old City 3*+ · colazione inclusa</div>
+  </div>
+
+  <!-- GIORNO 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge">Giorno 3</div>
+      <div class="day-header-text">
+        <div class="day-title">Volo per la Cappadocia — Tour Nord</div>
+        <div class="day-date">Venerdì 2 maggio</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event-row">
+        <div class="event-time">03:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Trasferimento privato dall'hotel all'<strong>Aeroporto Sabiha Gökçen (SAW)</strong></div>
+          <div class="event-note">Presentarsi almeno 3 ore prima del volo</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">05:30</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Imbarco</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">06:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Decollo verso <strong>Kayseri</strong></div>
+          <div class="event-note">Volo incluso nel pacchetto</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">07:25</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Arrivo all'aeroporto di Kayseri — accoglienza e <strong>trasferimento privato</strong> in Cappadocia</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">09:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Check-in <strong>Cappadocia Roca Cave Boutique Hotel</strong> o struttura similare</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">09:30</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Inizio <strong>Tour Nord della Cappadocia</strong> con guida in italiano e pullman</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Museo all'Aperto di Göreme</strong> <span class="tag tag-excl">ingresso escluso</span></div>
+          <div class="event-note">Sito UNESCO — chiese rupestri del IV sec.</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Chiesa Oscura (Dark Church)</strong> <span class="tag tag-excl">ingresso escluso</span></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Valle dei Monaci (Paşabağ)</strong> — camini delle fate a tre teste</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Valle di Devrent</strong> — formazioni rocciose a forma di animali</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Pranzo</strong> <span class="tag tag-incl">incluso</span></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Centro di <strong>Ürgüp</strong></div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text"><strong>Castello di Uçhisar</strong> <span class="tag tag-excl">ingresso escluso</span></div>
+          <div class="event-note">Il punto più alto della Cappadocia — viste panoramiche sulle vallate</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">17:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div></div>
+        <div class="event-content">
+          <div class="event-text">Rientro in hotel</div>
+        </div>
+      </div>
+    </div>
+    <div class="night-row"><span class="night-icon">🌙</span> Pernottamento · Cappadocia Roca Cave Boutique Hotel · colazione inclusa</div>
+  </div>
+
+  <!-- GIORNO 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge">Giorno 4</div>
+      <div class="day-header-text">
+        <div class="day-title">Volo in Mongolfiera &amp; Giornata Libera</div>
+        <div class="day-date">Sabato 3 maggio</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event-row">
+        <div class="event-time">05:30</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Ritrovo in lobby per il <strong>Volo in Mongolfiera</strong> all'alba della Cappadocia <span class="tag tag-opt">opzionale</span></div>
+          <div class="event-note">Esperienza imperdibile sulle vallate e i camini delle fate · età minima 5 anni</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">08:30</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Colazione in hotel</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time"></div>
+        <div class="event-dot-wrap"><div class="event-dot"></div></div>
+        <div class="event-content">
+          <div class="event-text">Giornata libera — relax, shopping o escursioni autonome</div>
+        </div>
+      </div>
+    </div>
+    <div class="night-row"><span class="night-icon">🌙</span> Pernottamento · Cappadocia Roca Cave Boutique Hotel · colazione inclusa</div>
+  </div>
+
+  <!-- GIORNO 5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge">Giorno 5</div>
+      <div class="day-header-text">
+        <div class="day-title">Partenza — Rientro in Italia</div>
+        <div class="day-date">Domenica 4 maggio</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event-row">
+        <div class="event-time">Mattina</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Colazione in hotel e check-out</div>
+          <div class="event-note">Check-out entro le 11:00</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">~01:00</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Trasferimento privato verso l'aeroporto di Kayseri</div>
+          <div class="event-note">Durata stimata: circa 1h30 · presentarsi almeno 3 ore prima del volo</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">03:40</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Decollo da Cappadocia</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">~05:20</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div><div class="event-line"></div></div>
+        <div class="event-content">
+          <div class="event-text">Scalo a <strong>Istanbul</strong> — transito di 1h 40 min</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-time">08:40</div>
+        <div class="event-dot-wrap"><div class="event-dot"></div></div>
+        <div class="event-content">
+          <div class="event-text">Arrivo a <strong>Milano Malpensa (MXP)</strong> 🇮🇹</div>
+        </div>
+      </div>
+    </div>
+    <div class="night-row" style="background: rgba(201,145,42,.06);">
+      <span class="night-icon">✨</span> Fine del servizio — Bentornati in Italia!
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-section">
+    <div class="section-header">Riepilogo servizi inclusi nel pacchetto</div>
+    <div class="summary-grid">
+      <div class="summ-cell">
+        <div class="summ-icon">🍳</div>
+        <div><div class="summ-label">Colazioni</div><div class="summ-value">4 colazioni incluse</div></div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">🍽️</div>
+        <div>
+          <div class="summ-label">Pranzi</div>
+          <div class="summ-value">2 pranzi inclusi</div>
+          <div class="summ-sub">Giorno 2 (Istanbul) · Giorno 3 (Cappadocia)</div>
+        </div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">🍷</div>
+        <div>
+          <div class="summ-label">Cene</div>
+          <div class="summ-value">1 cena inclusa</div>
+          <div class="summ-sub">Crociera sul Bosforo · Giorno 1</div>
+        </div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">🏨</div>
+        <div>
+          <div class="summ-label">Pernottamenti</div>
+          <div class="summ-value">4 notti incluse</div>
+          <div class="summ-sub">2 notti Istanbul · 2 notti Cappadocia</div>
+        </div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">✈️</div>
+        <div>
+          <div class="summ-label">Volo domestico</div>
+          <div class="summ-value">Istanbul → Kayseri</div>
+          <div class="summ-sub">Incluso nel pacchetto</div>
+        </div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">🚐</div>
+        <div>
+          <div class="summ-label">Transfer</div>
+          <div class="summ-value">4 transfer privati</div>
+          <div class="summ-sub">2 Istanbul · 2 Cappadocia</div>
+        </div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">🛥️</div>
+        <div>
+          <div class="summ-label">Crociera Bosforo</div>
+          <div class="summ-value">1 crociera con cena</div>
+          <div class="summ-sub">Transfer incluso andata/ritorno</div>
+        </div>
+      </div>
+      <div class="summ-cell">
+        <div class="summ-icon">🎙️</div>
+        <div>
+          <div class="summ-label">Guide turistiche</div>
+          <div class="summ-value">Guida in italiano</div>
+          <div class="summ-sub">Istanbul e Cappadocia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes-box">
+    <div class="note-item">
+      <span class="note-icon">⚠️</span>
+      <span><b>Ingressi ai musei non inclusi</b> — Hagia Sophia, Topkapi, Cisterna Basilica, Göreme, ecc.</span>
+    </div>
+    <div class="note-item">
+      <span class="note-icon">🎈</span>
+      <span><b>Mongolfiera opzionale</b> — non inclusa, prenotabile sul posto · età minima 5 anni</span>
+    </div>
+    <div class="note-item">
+      <span class="note-icon">🧳</span>
+      <span><b>Bagaglio volo domestico</b> — max 15 kg in stiva + 1 bagaglio a mano piccolo</span>
+    </div>
+    <div class="note-item">
+      <span class="note-icon">🍹</span>
+      <span><b>Bevande, spese personali e mance</b> — non incluse nel pacchetto</span>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><span class="tag tag-incl">incluso</span> nel pacchetto</div>
+    <div class="legend-item"><span class="tag tag-excl">escluso</span> a carico del partecipante</div>
+    <div class="legend-item"><span class="tag tag-opt">opzionale</span> prenotabile a parte</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Wanderlust Touring</strong> · Novi Ligure / Genova<br>
+  Il programma potrebbe subire variazioni operative. Gli orari indicati sono da considerarsi indicativi.
+</div>
+
+</body>
+</html>
